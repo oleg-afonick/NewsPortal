@@ -1,0 +1,107 @@
+{% extends 'flatpages/default.html' %}
+{% load i18n %}
+{% load static %}
+{% load news_filters %}
+{% block title %}
+    {% trans 'All publications' %}
+{% endblock title %}
+
+
+{% block content %}
+    <div class="container mt-5">
+        <h4>{% trans 'All publications' %}</h4>
+        <form action="" method="get" class="filter-form">
+            {{ filter.form.as_p }}
+            <input class="btn btn-primary btn-sm" type="submit" value="{% trans 'Apply' %}">
+        </form>
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2">
+                <table class="table table-striped">
+                    <thead>
+                    <tr>
+                        <th>№ п/п</th>
+                        <th>Фото</th>
+                        <th>{% trans 'Title' %}</th>
+                        <th>{% trans 'Preview' %}</th>
+                        <th colspan="2">{% trans 'Rating' %}</th>
+                        <th>{% trans 'Author' %}</th>
+                        <th>{% trans 'Type' %}</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for post in posts %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>
+                                {% if post.image %}
+                                    <img src="{{ post.image.url }}" class="img-thumbnail"
+                                         style="width:80px; height:80px; object-fit:cover;" alt="thumbnail">
+                                {% else %}
+                                    <img src="{% static 'images/placeholder.png' %}" class="img-thumbnail"
+                                         style="width:80px; height:80px; object-fit:cover;" alt="placeholder">
+                                {% endif %}
+                            </td>
+                            <td><a href="{% url 'post_detail' post.id %}">{{ post.title }}</a></td>
+                            <td>{{ post.text|truncatechars:7 }}</td>
+                            <td>{{ post.rating }}</td>
+                            <td>{{ post.rating|emoji }}</td>
+                            <td>{{ post.author.user.username }}</td>
+                            <td>{{ post.get_post_type_display }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="3">
+                                <div>{% trans 'There are no posts yet!' %}</div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- Пагинация -->
+    <div class="pagination justify-content-center">
+        <nav aria-label="Page navigation example">
+            <ul class="pagination">
+                <!-- Кнопка назад -->
+                {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page=
+                                {{ page_obj.previous_page_number }}{% for key,value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">
+                            {% trans 'Back' %}
+                        </a>
+                    </li>
+                {% else %}
+                    <li class="page-item disabled"><span class="page-link">{% trans 'Back' %}</span></li>
+                {% endif %}
+
+                <!-- Текущие страницы -->
+                {% for num in page_obj.paginator.page_range %}
+                    {% if page_obj.number == num %}
+                        <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                    {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page=
+                                    {{ num }}{% for key,value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">
+                                {{ num }}
+                            </a>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+
+                <!-- Кнопка вперед -->
+                {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page=
+                                {{ page_obj.next_page_number }}{% for key,value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">
+                            {% trans 'Forward' %}
+                        </a>
+                    </li>
+                {% else %}
+                    <li class="page-item disabled"><span class="page-link">{% trans 'Forward' %}</span></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </div>
+{% endblock content %}

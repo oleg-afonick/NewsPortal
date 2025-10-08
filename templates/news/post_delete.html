@@ -1,0 +1,18 @@
+{% extends 'flatpages/default.html' %}
+{% load news_filters %}
+{% load i18n %}
+
+{% block title %}
+{% trans 'Deleting a post' %} "{{ post.title }}"
+{% endblock title %}
+
+
+{% block content %}
+<div class="container mt-5">
+    <h4>{% trans 'Do you really want to delete this post?' %} "{{ post.title }}"?</h4>
+    <form action="" method="post" class="filter-form">
+        {% csrf_token %}
+       <input type="submit" value="{% trans 'Confirm deletion' %}">
+    </form>
+</div>
+{% endblock content %}

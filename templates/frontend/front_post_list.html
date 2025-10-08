@@ -1,0 +1,47 @@
+{% extends 'flatpages/default.html' %}
+{% load news_filters %}
+
+{% block title %}
+    Все публикации
+{% endblock title %}
+
+{% block content %}
+    <div class="container mt-5">
+        <h4>Все публикации</h4>
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2">
+                <table class="table table-striped">
+                    <thead>
+                    <tr>
+                        <th>№ п/п</th>
+                        <th>Заголовок</th>
+                        <th>Содержание</th>
+                        <th colspan="2">Рейтинг</th>
+                        <th>Автор</th>
+                        <th>Тип</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for post in posts %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td><a href="{% url 'post_detail' post.id %}">{{ post.title }}</a></td>
+                            <td>{{ post.text|truncatechars:7 }}</td>
+                            <td>{{ post.rating }}</td>
+                            <td>{{ post.rating|emoji }}</td>
+                            <td>{{ post.author }}</td>
+                            <td>{{ post.post_type }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="3">
+                                <div>Постов пока еще нет!</div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock content %}

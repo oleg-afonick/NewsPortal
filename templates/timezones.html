@@ -1,0 +1,19 @@
+{% load tz %}
+{% get_current_timezone as TIME_ZONE %}
+
+<div class="d-flex justify-content-center align-items-center gap-3 my-2">
+
+    <form action="{% url 'set_tz' %}" method="POST" id="timezoneForm" class="d-inline-block mb-0">
+        {% csrf_token %}
+        <label>
+        🌐
+            <select name="timezone" id="timezone" class="form-select form-select-sm d-inline-block w-auto"
+                    onchange="document.getElementById('timezoneForm').submit()">
+                {% for tz in timezones %}
+                    <option value="{{ tz }}"{% if tz == TIME_ZONE %} selected{% endif %}>{{ tz }}</option>
+                {% endfor %}
+            </select>
+        </label>
+    </form>
+    <span>🗓️🕒 <strong style="color: #800080;">{{ current_time|timezone:TIME_ZONE }}</strong></span>
+</div>

@@ -1,0 +1,37 @@
+{% extends 'flatpages/default.html' %}
+{% load i18n %}
+
+{% block title %}
+{% trans 'Logout' %}
+{% endblock title %}
+
+
+{% block content %}
+<div class="container mt-5 d-flex justify-content-center">
+    <div class="shadow-lg border-0 rounded-4 p-4 text-center" style="width: 100%; max-width: 600px">
+        <h4 class="text-primary">{% trans 'Authorized user page' %}</h4>
+        <h3 class="text-danger">{{ user.username }}</h3>
+        <a href="{% url 'account_logout' %}" class="btn btn-outline-primary mt-2">{% trans 'Logout' %}</a>
+        {% if not is_author %}
+        <a href="{% url 'be_author' %}" class="btn btn-outline-danger mt-2">{% trans 'I want to become an author!' %}</a>
+        {% else %}
+            <br><br>
+        <a href="{% url 'news_create' %}" class="btn btn-outline-success mt-2">{% trans 'Add news' %}</a>
+        <a href="{% url 'articles_create' %}" class="btn btn-outline-success mt-2">{% trans 'Add article' %}</a>
+        {% endif %}
+    </div>
+</div>
+{% if messages %}
+<div class="container mt-3 d-flex justify-content-center">
+    <div style="width: 100%; max-width: 600px">
+        {% for message in messages %}
+        {% if 'authors' in message.tags %}
+        <div class="alert alert-success mb-2">
+            {{ message }}
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock content %}

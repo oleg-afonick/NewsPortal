@@ -1,0 +1,14 @@
+{% extends 'flatpages/default.html' %}
+{% load i18n %}
+
+{% block title %}
+    {{ flatpage.title }}
+{% endblock title %}
+
+
+{% block content %}
+    <h1 style="text-align: center;"><span style="color: #800080;">{% trans 'Welcome to the News Portal!' %}</span></h1>
+    <p style="text-align: center;"><span style="color: #800080;"><img
+            src="https://lms.skillfactory.ru/assets/courseware/v1/6dd783a5caf346ea6b025a4db2de76df/asset-v1:SkillFactory+PDEV+2021+type@asset+block/FPW_D.2_project.svg"
+            alt="" width="745" height="745"/></span></p>
+{% endblock content %}
